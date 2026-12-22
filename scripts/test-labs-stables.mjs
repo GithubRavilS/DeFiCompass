@@ -15,7 +15,7 @@ const {
   expiryMsFromLabel,
   sheetRowExpired,
 } = require("../lib/labs-stable-strategies.js");
-const { meanApyPct, mergeDailyRows, LOOPING_PT } = require("../lib/labs-looping-apy.js");
+const { meanApyPct, mergeDailyRows } = require("../lib/labs-looping-apy.js");
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -44,6 +44,7 @@ const strc = LABS_STABLE_STRATEGIES.find((s) => s.id === "labs-pt-strcx");
 const fxb = LABS_STABLE_STRATEGIES.find((s) => s.id === "labs-fxb-20261231");
 const reusde = LABS_STABLE_STRATEGIES.find((s) => s.id === "labs-pt-reusde");
 const looping = LABS_STABLE_STRATEGIES.find((s) => s.id === "labs-looping-pt-usd3-usdt");
+assert(!looping, "USD3 looping is removed from stables");
 
 assert(usd3.pair === "PT-USD3-15JUL2027", "USD3 rolled to the July 2027 contract");
 assert(usd3.marketAddress === "0x386c162c69e984876c877cf6b75fc2ec507b247e", "USD3 new market");
@@ -80,11 +81,6 @@ assert(
   !LABS_STABLE_STRATEGIES.some((s) => String(s.id).includes("apxusd")),
   "expired apxUSD LP strategy is removed from the catalog",
 );
-assert(looping.tokenAddress === LOOPING_PT, "looping uses the current USD3 PT");
-assert(looping.maturityAt === "2027-07-15T00:00:00.000Z", "looping hides at new USD3 expiry");
-assert(looping.launchDate === "2026-12-22", "looping average starts on the roll date");
-assert(isDailyAverageRate(looping), "looping uses daily average");
-assert(!isSavedReviewRate(looping), "looping is not a frozen review rate");
 
 LABS_STABLE_STRATEGIES.forEach((s) => {
   const mat = Date.parse(s.maturityAt);
@@ -109,8 +105,7 @@ assert(
     .filter((t) => t.strategyId)
     .map((t) => t.strategyId)
     .sort()
-    .join(",") ===
-    "labs-fxb-20261231,labs-looping-pt-usd3-usdt,labs-pt-reusde,labs-pt-strcx,labs-pt-usd3",
+    .join(",") === "labs-fxb-20261231,labs-pt-reusde,labs-pt-strcx,labs-pt-usd3",
   "live catalog is the rolled contracts plus FXB",
 );
 assert(

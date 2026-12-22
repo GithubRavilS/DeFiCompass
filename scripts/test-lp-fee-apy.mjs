@@ -101,4 +101,34 @@ const withFarmRevert = revertFeeApyFromData(
 );
 assert(withFarmRevert && withFarmRevert.apy > 10, "Revert APY includes farm rewards_value");
 
+const brokenUsdc = revertFeeApyFromData(
+  {
+    token0: "0xusdc",
+    token1: "0xweth",
+    tokens: {
+      "0xusdc": { symbol: "USDC", price: "0E-30", decimals: 6 },
+      "0xweth": { symbol: "WETH", price: 1500, decimals: 18 },
+    },
+    collected_fees0: 0.02,
+    collected_fees1: 0,
+    uncollected_fees0: 0.01,
+    uncollected_fees1: 0,
+    fees_value: 0.01,
+    deposits_value: 0.07,
+    performance: { usd: { deposits_value: 0.5, fee_apr: 7.2 } },
+    age: 235,
+    first_mint_ts: Math.floor(Date.now() / 1000) - 235 * 86400,
+  },
+  Date.now(),
+);
+assert(brokenUsdc && brokenUsdc.invested === 0.5, "USD deposits win over broken token valuation");
+assert(
+  brokenUsdc && brokenUsdc.fees >= 0.03 - 1e-9,
+  "USDC fees count even when Revert reports USDC price 0",
+);
+assert(
+  brokenUsdc && brokenUsdc.apy < 20,
+  "zero USDC price must not inflate fee APY into the 40% range",
+);
+
 console.log("test-lp-fee-apy: ok");

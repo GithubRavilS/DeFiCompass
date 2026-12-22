@@ -3239,7 +3239,7 @@
           return Math.round(n).toString();
         return (Math.round(n * 10) / 10).toFixed(1);
       }
-      const VISIBLE_CATEGORY_IDS = ["stables", "ethereum", "bitcoin", "rwa"];
+      const VISIBLE_CATEGORY_IDS = ["stables", "ethereum", "bitcoin"];
 
       function getAllCategories() {
         return categories.length ? categories : STATIC_NAV_CATEGORIES;
@@ -3590,45 +3590,6 @@
           descEn:
             "Current PT-reUSDe contract to 20 May 2027. The card shows the live PT market rate.",
           extraLinks: [],
-        },
-        {
-          id: "labs-looping-pt-usd3-usdt",
-          status: "active",
-          protocol: "Pendle",
-          title: "Looping · PT-USD3 — USDT",
-          pair: "PT-USD3 / USDT 7.5x",
-          chain: "Ethereum",
-          chainId: 1,
-          marketAddress: "0x386c162c69e984876c877cf6b75fc2ec507b247e",
-          tokenAddress: "0xd59836101ff3b1dfb1da95ba541a68ae3d5fd76e",
-          leverage: 7.5,
-          openDateMs: Date.parse("2026-12-22T00:00:00.000Z"),
-          launchDate: "2026-12-22",
-          savedAprPct: "54.9",
-          liveEntryAprPct: null,
-          rateKind: "daily-average",
-          rateKindLabel: "среднее дневных ставок с запуска",
-          rateScope: "pendle-looping-usd3-usdt",
-          publishedAt: "",
-          sourceUrl: "",
-          primaryUrl: "https://app.pendle.finance/trade/looping?chain=ethereum",
-          maturityAt: "2027-07-15T00:00:00.000Z",
-          descRu:
-            "Looping свежего PT-USD3 против USDT на Morpho, плечо 7,5×. Цифра на карточке — среднее дневных снимков Pendle с 22 декабря 2026, а не ставка истекшего декабрьского контракта.",
-          descEn:
-            "Looping the current PT-USD3 vs USDT on Morpho at 7.5×. The card rate is the mean of daily Pendle snapshots since 22 Dec 2026, not the expired December contract.",
-          extraLinks: [
-            {
-              labelRu: "Morpho · PT-USD3 / USDT",
-              labelEn: "Morpho · PT-USD3 / USDT",
-              url: "https://app.morpho.org/ethereum/variable/0x31574e41d775153b4eff2f32f6c00a0bc021d62b61132935a21ccc561cd7d882",
-            },
-            {
-              labelRu: "PT-USD3 на Pendle",
-              labelEn: "PT-USD3 on Pendle",
-              url: "https://app.pendle.finance/trade/markets/0x386c162c69e984876c877cf6b75fc2ec507b247e/swap?chain=ethereum&view=pt",
-            },
-          ],
         },
       ];
       var LABS_DAILY_APY_SEED = {

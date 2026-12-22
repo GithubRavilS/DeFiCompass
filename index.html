@@ -3060,7 +3060,8 @@
           publishedAtLabel: "публикация",
           savedRateLiveEntry: "Текущий вход",
           savedRatePtOnly: "только базовая PT, не Morpho+Fluid",
-          savedRatePtStrc: "PT 22,1% · воркшоп 5 октября, не дивиденд STRC 12%",
+          savedRatePtStrc: "текущая рыночная ставка PT, не дивиденд STRC",
+          liveMarketRate: "текущая рыночная ставка PT",
           savedRateFxb: "сохранённый ориентир, без пересчёта к погашению",
           savedRateDailyAvg: "среднее дневных ставок с запуска",
           maturityUntil: "до",
@@ -3171,7 +3172,8 @@
           publishedAtLabel: "published",
           savedRateLiveEntry: "Live entry",
           savedRatePtOnly: "base PT only, not Morpho+Fluid",
-          savedRatePtStrc: "PT 22.1% · 5 Oct workshop, not the 12% STRC dividend",
+          savedRatePtStrc: "live PT market rate, not the STRC dividend",
+          liveMarketRate: "live PT market rate",
           savedRateFxb: "saved review rate, not pulled to maturity",
           savedRateDailyAvg: "average of daily rates since launch",
           maturityUntil: "until",
@@ -3453,30 +3455,30 @@
           status: "active",
           protocol: "Pendle",
           title: "Pendle · PT-USD3",
-          pair: "PT-USD3-17DEC2026",
+          pair: "PT-USD3-15JUL2027",
           chain: "Ethereum",
           chainId: 1,
-          marketAddress: "0x4a5067c3ff1abb7449244025b0e37feaf77d8e3e",
-          tokenAddress: "0x7f47c3e6b2c00fc4eb4d5ae50d0ab0ab6888eb4d",
-          savedAprPct: "14.0",
+          marketAddress: "0x386c162c69e984876c877cf6b75fc2ec507b247e",
+          tokenAddress: "0xd59836101ff3b1dfb1da95ba541a68ae3d5fd76e",
+          savedAprPct: "8.4",
           liveEntryAprPct: null,
-          rateKind: "review-saved",
-          rateKindLabel: "сохранённая ставка исходного разбора",
+          rateKind: "pendle-live",
+          rateKindLabel: "текущая рыночная ставка PT",
           rateScope: "pt-only",
           publishedAt: "",
           sourceUrl: "https://t.me/c/2520601362/233/740",
           primaryUrl:
-            "https://app.pendle.finance/trade/markets/0x4a5067c3ff1abb7449244025b0e37feaf77d8e3e/swap?chain=ethereum&view=pt&chart=price",
-          maturityAt: "2026-12-17T00:00:00.000Z",
+            "https://app.pendle.finance/trade/markets/0x386c162c69e984876c877cf6b75fc2ec507b247e/swap?chain=ethereum&view=pt&chart=price",
+          maturityAt: "2027-07-15T00:00:00.000Z",
           descRu:
-            "Важное различие: 14% относится к базовой PT-позиции. Итоговая доходность полной конструкции с Morpho и Fluid зависит от плавающих ставок займа и размещения USDC. Не обозначать всю комбинированную стратегию как фиксированные 14%.",
+            "Свежий контракт PT-USD3 до 15 июля 2027. На карточке текущая рыночная ставка PT. Итоговая доходность полной конструкции с Morpho и Fluid зависит от плавающих ставок займа и размещения USDC.",
           descEn:
-            "Important: 14% is the base PT position only. The Morpho + Fluid construction depends on floating borrow and USDC deposit rates. Do not treat the full stack as a locked 14%.",
+            "Current PT-USD3 contract to 15 Jul 2027. The card shows the live PT market rate. The Morpho + Fluid construction depends on floating borrow and USDC deposit rates.",
           extraLinks: [
             {
               labelRu: "Morpho · залог PT-USD3 / займ USDC",
               labelEn: "Morpho · PT-USD3 collateral / USDC borrow",
-              url: "https://app.morpho.org/ethereum/variable/0xf8c5aa31ea6b2a068a9eddb46dd110cae57bf0f12be9583a3f9a818effecba89/pt-usd3-17dec2026-usdc#market",
+              url: "https://app.morpho.org/ethereum/variable/0x46a0ae36c4f78bb6ec4e76ef6d4c6542ea61d76021886d589ad7067744248360",
             },
             {
               labelRu: "Fluid Lite USDC",
@@ -3490,26 +3492,26 @@
           status: "active",
           protocol: "Pendle",
           title: "PT-STRCx · Strategy",
-          pair: "PT-STRCx-26NOV2026",
+          pair: "PT-STRCx-25FEB2027",
           chain: "Ethereum",
           chainId: 1,
-          marketAddress: "0x8ce3a13852d13e0e991c677a8c6137584e2b7635",
-          tokenAddress: "0x599ef448e1d3378ed2dd7982d4b00615d9e5bf77",
-          savedAprPct: "22.1",
+          marketAddress: "0x690ce8913005210281b674191b3be87148ea12f4",
+          tokenAddress: "0xed1671d417c4e6484a121913300d157aa3b6041e",
+          savedAprPct: "18.4",
           liveEntryAprPct: null,
-          rateKind: "review-saved",
-          rateKindLabel: "сохранённая ставка исходного разбора",
+          rateKind: "pendle-live",
+          rateKindLabel: "текущая рыночная ставка PT",
           rateScope: "pt-strcx",
           publishedAt: "2026-10-05",
           sourceUrl: "https://t.me/c/2520601362/292/802",
           primaryUrl:
-            "https://app.pendle.finance/trade/markets/0x8ce3a13852d13e0e991c677a8c6137584e2b7635/swap?chain=ethereum&view=pt&chart=price",
-          maturityAt: "2026-11-26T00:00:00.000Z",
+            "https://app.pendle.finance/trade/markets/0x690ce8913005210281b674191b3be87148ea12f4/swap?chain=ethereum&view=pt&chart=price",
+          maturityAt: "2027-02-25T00:00:00.000Z",
           maturityKind: "pt-issue",
           descRu:
-            "PT на базе токенизированного STRC. Ставка сохранена на момент разбора; долларовый результат зависит также от стоимости расчётного актива.",
+            "Свежий контракт PT на токене STRC до 25 февраля 2027. На карточке текущая рыночная ставка PT. Долларовый результат зависит также от стоимости расчётного актива.",
           descEn:
-            "PT on tokenized STRC. The rate is saved from the review; dollar outcome also depends on the settlement asset price.",
+            "Current PT on tokenized STRC to 25 Feb 2027. The card shows the live PT market rate. Dollar outcome also depends on the settlement asset price.",
           extraLinks: [],
         },
         {
@@ -3561,39 +3563,30 @@
           ],
         },
         {
-          id: "labs-pendle-lp-apxusd-20270210",
+          id: "labs-pt-reusde",
           status: "active",
           protocol: "Pendle",
-          title: "Pendle LP · apxUSD",
-          pair: "LP-apxUSD-10FEB2027",
+          title: "Pendle · PT-reUSDe",
+          pair: "PT-reUSDe-20MAY2027",
           chain: "Ethereum",
           chainId: 1,
-          marketAddress: "0x99f8c4d0038cda3adcbcd78eb37fcb5916d23e7a",
-          tokenAddress: "0x99f8c4d0038cda3adcbcd78eb37fcb5916d23e7a",
-          wallet: "0x1fb07ac5643428710ee3bf5a73a4a66d0762f355",
-          costBasisUsd: 3512.69,
-          openDateMs: Date.parse("2026-10-28T15:44:28.534Z"),
-          savedAprPct: "214.0",
+          marketAddress: "0x899b60ae42ae741644bfad6040b4d26042ffaa68",
+          tokenAddress: "0xb47e4d803e3bc8bc3c1544bfdf0edb029a6ad120",
+          savedAprPct: "12.9",
           liveEntryAprPct: null,
-          rateKind: "wallet-live",
-          rateKindLabel: "фактическая доходность позиции",
-          rateScope: "pendle-lp-no-il",
+          rateKind: "pendle-live",
+          rateKindLabel: "текущая рыночная ставка PT",
+          rateScope: "pt-only",
           publishedAt: "",
           sourceUrl: "",
           primaryUrl:
-            "https://app.pendle.finance/trade/pools/0x99f8c4d0038cda3adcbcd78eb37fcb5916d23e7a/zap/in?chain=ethereum",
-          maturityAt: "2027-02-11T00:00:00.000Z",
+            "https://app.pendle.finance/trade/markets/0x899b60ae42ae741644bfad6040b4d26042ffaa68/swap?chain=ethereum&view=pt&chart=price",
+          maturityAt: "2027-05-20T00:00:00.000Z",
           descRu:
-            "Pendle LP без IL: SY + PT apxUSD до 10 февраля 2027. Ставка на карточке — фактическая с двух входов (2010,32 + 1502,37) плюс несклейменный PENDLE, пересчитанная в год. Это не 244% с экрана Pendle: там форвард пула.",
+            "Свежий контракт PT-reUSDe до 20 мая 2027. На карточке текущая рыночная ставка PT.",
           descEn:
-            "Pendle LP with no IL: SY + PT apxUSD to 10 Feb 2027. The card rate is realized from two entries (2010.32 + 1502.37) plus unclaimed PENDLE, annualized. It is not the 244% pool forward APY on Pendle.",
-          extraLinks: [
-            {
-              labelRu: "PT apxUSD",
-              labelEn: "PT apxUSD",
-              url: "https://app.pendle.finance/trade/markets/0x99f8c4d0038cda3adcbcd78eb37fcb5916d23e7a/swap?chain=ethereum&view=pt",
-            },
-          ],
+            "Current PT-reUSDe contract to 20 May 2027. The card shows the live PT market rate.",
+          extraLinks: [],
         },
         {
           id: "labs-looping-pt-usd3-usdt",
@@ -3603,12 +3596,12 @@
           pair: "PT-USD3 / USDT 7.5x",
           chain: "Ethereum",
           chainId: 1,
-          marketAddress: "0x4a5067c3ff1abb7449244025b0e37feaf77d8e3e",
-          tokenAddress: "0x7f47c3e6b2c00fc4eb4d5ae50d0ab0ab6888eb4d",
+          marketAddress: "0x386c162c69e984876c877cf6b75fc2ec507b247e",
+          tokenAddress: "0xd59836101ff3b1dfb1da95ba541a68ae3d5fd76e",
           leverage: 7.5,
-          openDateMs: Date.parse("2026-11-10T00:00:00.000Z"),
-          launchDate: "2026-11-10",
-          savedAprPct: "66.6",
+          openDateMs: Date.parse("2026-12-22T00:00:00.000Z"),
+          launchDate: "2026-12-22",
+          savedAprPct: "54.9",
           liveEntryAprPct: null,
           rateKind: "daily-average",
           rateKindLabel: "среднее дневных ставок с запуска",
@@ -3616,21 +3609,21 @@
           publishedAt: "",
           sourceUrl: "",
           primaryUrl: "https://app.pendle.finance/trade/looping?chain=ethereum",
-          maturityAt: "2026-12-17T00:00:00.000Z",
+          maturityAt: "2027-07-15T00:00:00.000Z",
           descRu:
-            "Looping PT-USD3 против USDT на Morpho, плечо 7,5×. Цифра на карточке — среднее всех дневных снимков Pendle с 10 ноября 2026, а не последняя ставка с экрана и не ставка на дату входа.",
+            "Looping свежего PT-USD3 против USDT на Morpho, плечо 7,5×. Цифра на карточке — среднее дневных снимков Pendle с 22 декабря 2026, а не ставка истекшего декабрьского контракта.",
           descEn:
-            "PT-USD3 looping vs USDT on Morpho at 7.5×. The card rate is the mean of every daily Pendle snapshot since 10 Nov 2026, not the last print and not the entry rate.",
+            "Looping the current PT-USD3 vs USDT on Morpho at 7.5×. The card rate is the mean of daily Pendle snapshots since 22 Dec 2026, not the expired December contract.",
           extraLinks: [
             {
               labelRu: "Morpho · PT-USD3 / USDT",
               labelEn: "Morpho · PT-USD3 / USDT",
-              url: "https://app.morpho.org/ethereum/variable/0x37a584c981f6f59f7532ae5565732ee54647773d425978eb94d4cd29c21ff53b",
+              url: "https://app.morpho.org/ethereum/variable/0x31574e41d775153b4eff2f32f6c00a0bc021d62b61132935a21ccc561cd7d882",
             },
             {
               labelRu: "PT-USD3 на Pendle",
               labelEn: "PT-USD3 on Pendle",
-              url: "https://app.pendle.finance/trade/markets/0x4a5067c3ff1abb7449244025b0e37feaf77d8e3e/swap?chain=ethereum&view=pt",
+              url: "https://app.pendle.finance/trade/markets/0x386c162c69e984876c877cf6b75fc2ec507b247e/swap?chain=ethereum&view=pt",
             },
           ],
         },
@@ -3730,8 +3723,22 @@
         return !!(tool && tool.rateKind === "daily-average");
       }
 
+      function isPendleLiveRate(tool) {
+        return !!(tool && tool.rateKind === "pendle-live");
+      }
+
       function usesLiveRefresh(tool) {
-        return isWalletLiveRate(tool) || isDailyAverageRate(tool);
+        return isWalletLiveRate(tool) || isDailyAverageRate(tool) || isPendleLiveRate(tool);
+      }
+
+      function dropInactiveLabsTools(tools, nowMs) {
+        return (tools || []).filter(function (t) {
+          if (!t) return false;
+          if (t.status === "matured" || t.strategyStatus === "matured") return false;
+          if (t.strategyId && !isLiveCompassTool(t, nowMs)) return false;
+          if (sheetRowExpired(t, nowMs)) return false;
+          return true;
+        });
       }
 
       function computeWalletLiveApy(costUsd, currentUsd, openDateMs, nowMs) {
@@ -3837,7 +3844,7 @@
           row.liveEntryAprPct = s.liveEntryAprPct == null ? null : String(s.liveEntryAprPct);
           base.push(row);
         });
-        return base;
+        return dropInactiveLabsTools(base, now);
       }
 
       function refreshLabsLiveWalletTools(tools) {
@@ -3959,13 +3966,14 @@
           jobs.map(function (tool) {
             var id = tool.strategyId || tool.id;
             var leverage = Number(tool.leverage || 7.5);
-            var launch = tool.launchDate || "2026-11-10";
+            var launch = tool.launchDate || "2026-12-22";
             var rows = ((LABS_DAILY_APY_SEED && LABS_DAILY_APY_SEED[id]) || []).slice();
             if (tool.dailyApyHistory && tool.dailyApyHistory.length) {
               rows = mergeDailyApyRows(rows, tool.dailyApyHistory);
             }
+            var pt = normalizeHexAddr(tool.tokenAddress) || "0xd59836101ff3b1dfb1da95ba541a68ae3d5fd76e";
             var url =
-              "https://api-v2.pendle.finance/core/v1/pt-looping/loop/pts/1/0x7f47c3e6b2c00fc4eb4d5ae50d0ab0ab6888eb4d/looping";
+              "https://api-v2.pendle.finance/core/v1/pt-looping/loop/pts/1/" + pt + "/looping";
             return fetch(url)
               .then(function (r) {
                 return r.ok ? r.json() : null;
@@ -4019,12 +4027,42 @@
         });
       }
 
+      function refreshLabsPendleMarketTools(tools) {
+        var jobs = (tools || []).filter(isPendleLiveRate);
+        if (!jobs.length) return Promise.resolve(false);
+        return Promise.all(
+          jobs.map(function (tool) {
+            var market = normalizeHexAddr(tool.marketAddress);
+            var chainId = tool.chainId || 1;
+            if (!market) return Promise.resolve();
+            return fetch(
+              "https://api-v2.pendle.finance/core/v1/" + chainId + "/markets/" + market,
+            )
+              .then(function (r) {
+                return r.ok ? r.json() : null;
+              })
+              .then(function (mkt) {
+                var implied = Number(mkt && mkt.impliedApy);
+                if (!isFinite(implied) || implied < 0) return;
+                tool.apy = String(Math.round(implied * 1000) / 10);
+                tool.apySource = "pendle-live";
+                tool.liveEntryAprPct = tool.apy;
+                tool.savedAprPct = "";
+              })
+              .catch(function () {});
+          }),
+        ).then(function () {
+          return true;
+        });
+      }
+
       function refreshLabsLiveTools(tools) {
         return Promise.all([
           refreshLabsLiveWalletTools(tools),
+          refreshLabsPendleMarketTools(tools),
           refreshLabsDailyAverageTools(tools),
         ]).then(function (flags) {
-          return flags[0] || flags[1];
+          return flags[0] || flags[1] || flags[2];
         });
       }
 
@@ -5796,6 +5834,7 @@
 
       function isSevenDayMeasuredTool(tool) {
         if (isSavedReviewRate(tool)) return false;
+        if (isPendleLiveRate(tool)) return false;
         if (isWalletLiveRate(tool)) return Number(tool.daysWorked) >= 7;
         if (isDailyAverageRate(tool)) return Number(tool.sampleCount) >= 7;
         return true;
@@ -5806,6 +5845,12 @@
           var avg = t("savedRateDailyAvg");
           if (tool.sampleCount) avg += " · " + formatDaysPlural(tool.sampleCount);
           return avg;
+        }
+        if (isPendleLiveRate(tool)) {
+          var liveNote = t("liveMarketRate");
+          if (tool.rateScope === "pt-only") liveNote += " · " + t("savedRatePtOnly");
+          if (tool.rateScope === "pt-strcx") liveNote += " · " + t("savedRatePtStrc");
+          return liveNote;
         }
         if (!isSavedReviewRate(tool)) return "";
         var note = t("savedRateLabel");
@@ -5822,7 +5867,7 @@
 
       function toolNeedsInfoPanel(tool) {
         if (!tool) return false;
-        if (isSavedReviewRate(tool) || isWalletLiveRate(tool)) return true;
+        if (isSavedReviewRate(tool) || isWalletLiveRate(tool) || isPendleLiveRate(tool)) return true;
         return getToolExtraLinks(tool).length > 0;
       }
 
@@ -6233,7 +6278,7 @@
       }
 
       function shouldShowToolCardDesc(tool, categoryId) {
-        if (isSavedReviewRate(tool) || isWalletLiveRate(tool) || isDailyAverageRate(tool)) return false;
+        if (isSavedReviewRate(tool) || isWalletLiveRate(tool) || isDailyAverageRate(tool) || isPendleLiveRate(tool)) return false;
         if (!categoryUsesPoolBattleGrouping(categoryId)) return true;
         if (formatChainLabel(tool) || formatFeeLabelFromTool(tool))
           return !isPoolMetaDescription(tool);

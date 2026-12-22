@@ -12,6 +12,8 @@ const {
   isDailyAverageRate,
   computeWalletLiveApy,
   loopingApyPct,
+  expiryMsFromLabel,
+  sheetRowExpired,
 } = require("../lib/labs-stable-strategies.js");
 const { meanApyPct, mergeDailyRows } = require("../lib/labs-looping-apy.js");
 
@@ -421,6 +423,41 @@ merged
 assert(
   isWalletLiveRate(merged.find((t) => t.strategyId === "labs-pendle-lp-apxusd-20270210")),
   "apxUSD LP is a live wallet rate",
+);
+assert(
+  expiryMsFromLabel("PT-reUSDe-2026-12-10") === Date.UTC(2026, 11, 10),
+  "ISO expiry in pair label",
+);
+assert(
+  sheetRowExpired(
+    { pair: "PT-reUSDe-2026-12-10", platform: "Pendle V2" },
+    Date.parse("2026-12-22T00:00:00.000Z"),
+  ),
+  "expired Pendle sheet row is hidden",
+);
+const afterReusde = applyLabsStableCatalog(
+  [{ categoryId: "stables", platform: "Pendle V2", pair: "PT-reUSDe-2026-12-10", apy: "25.5" }],
+  Date.parse("2026-12-22T00:00:00.000Z"),
+);
+assert(
+  !afterReusde.some((t) => String(t.pair || "").includes("reUSDe")),
+  "PT-reUSDe stays off the list after 10 Dec 2026",
+);
+const closedLp = applyLabsStableCatalog(
+  [
+    {
+      strategyId: "labs-pendle-lp-apxusd-20270210",
+      rateKind: "wallet-live",
+      status: "matured",
+      strategyStatus: "matured",
+      apy: "",
+    },
+  ],
+  Date.parse("2026-12-22T00:00:00.000Z"),
+);
+assert(
+  !closedLp.some((t) => t.strategyId === "labs-pendle-lp-apxusd-20270210"),
+  "closed Pendle LP is not put back with the old 214%",
 );
 assert(
   Math.abs(

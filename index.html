@@ -3684,9 +3684,33 @@
         return labsStrategyStatus(strategy, nowMs) === "active";
       }
 
+      var MONTHS = {
+        JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5,
+        JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11,
+      };
+
+      function expiryMsFromLabel(text) {
+        var s = String(text || "");
+        var m = s.match(/(20\d{2})-(\d{2})-(\d{2})/);
+        if (m) return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        m = s.match(/(\d{1,2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(20\d{2})/i);
+        if (!m) return NaN;
+        return Date.UTC(Number(m[3]), MONTHS[m[2].toUpperCase()], Number(m[1]));
+      }
+
+      function sheetRowExpired(tool, nowMs) {
+        if (!tool || tool.strategyId) return false;
+        var blob = [tool.pair, tool.name, tool.platform, tool.desc].join(" ");
+        var exp = expiryMsFromLabel(blob);
+        if (!isFinite(exp)) return false;
+        var now = nowMs == null ? Date.now() : nowMs;
+        return now >= exp;
+      }
+
       function isLiveCompassTool(tool, nowMs) {
         if (!tool) return false;
         if (isDisabledCurveMonadPool(tool)) return false;
+        if (sheetRowExpired(tool, nowMs)) return false;
         return (
           labsStrategyStatus(
             {
@@ -3786,6 +3810,7 @@
         });
         var base = (tools || []).filter(function (t) {
           if (isDisabledCurveMonadPool(t)) return false;
+          if (sheetRowExpired(t, now)) return false;
           if (t && t.strategyId && knownIds[t.strategyId]) return false;
           var addr = normalizeHexAddr(t && t.link);
           if (addr && knownAddrs[addr] && !(t && t.strategyId)) return false;
@@ -3794,6 +3819,9 @@
         LABS_STABLE_STRATEGIES.forEach(function (s) {
           if (!isLabsStrategyLive(s, now)) return;
           var hydrated = incomingById[s.id];
+          if (hydrated && (hydrated.status === "matured" || hydrated.strategyStatus === "matured")) {
+            return;
+          }
           if (hydrated && usesLiveRefresh(s) && hydrated.apy) {
             base.push(hydrated);
             return;
@@ -3837,6 +3865,7 @@
                 var pos = pair[0];
                 var mkt = pair[1];
                 var lp = null;
+                var closed = false;
                 var chains = (pos && pos.positions) || [];
                 var i;
                 var j;
@@ -3848,8 +3877,23 @@
                       break;
                     }
                   }
+                  if (!lp) {
+                    var closedOps = chains[i].closedPositions || [];
+                    for (j = 0; j < closedOps.length; j++) {
+                      if (String(closedOps[j].marketId || "").toLowerCase().indexOf(market) >= 0) {
+                        closed = true;
+                      }
+                    }
+                  }
                 }
-                if (!lp) return;
+                if (!lp) {
+                  if (closed) {
+                    tool.status = "matured";
+                    tool.strategyStatus = "matured";
+                    tool.apy = "";
+                  }
+                  return;
+                }
                 var lpUsd = Number(lp.valuation || 0);
                 var claimUsd = 0;
                 var prices = {};

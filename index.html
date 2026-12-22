@@ -287,8 +287,8 @@
 
       .heatmap-container {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        gap: 10px;
         margin-bottom: 32px;
         max-width: 100%;
       }
@@ -311,12 +311,14 @@
       }
 
       .heatmap-block {
-        aspect-ratio: 1;
+        min-height: 112px;
         border-radius: 12px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 3px;
+        padding: 10px 8px 12px;
         cursor: pointer;
         transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         border: 2px solid transparent;
@@ -347,12 +349,15 @@
 
       .heatmap-name {
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 700;
         text-align: center;
-        margin-bottom: 4px;
         z-index: 1;
         line-height: 1.2;
-        padding: 0 4px;
+        padding: 0 2px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .heatmap-pair-wrap {
@@ -373,12 +378,11 @@
       }
 
       .heatmap-pair-val {
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 800;
         color: rgba(255, 255, 255, 0.98);
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
         display: block;
-        margin-top: 2px;
         word-break: break-word;
       }
 
@@ -401,26 +405,24 @@
       }
 
       .heatmap-meta {
-        font-size: 9px;
+        font-size: 10px;
         font-weight: 600;
         text-align: center;
         color: rgba(255, 255, 255, 0.78);
-        margin-bottom: 4px;
         z-index: 1;
         line-height: 1.2;
-        padding: 0 4px;
+        padding: 0 2px;
         max-width: 100%;
         overflow: hidden;
         text-overflow: ellipsis;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
+        white-space: nowrap;
       }
 
       .heatmap-apy {
         font-size: 20px;
         font-weight: 800;
         z-index: 1;
+        margin-top: 2px;
       }
 
       .heatmap-low {
@@ -1934,7 +1936,7 @@
         }
 
         .heatmap-container {
-          grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         }
 
         .tools-grid {
@@ -2067,27 +2069,28 @@
           line-height: 1.25;
         }
         .heatmap-container {
-          grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 8px;
           max-width: 100%;
         }
         .heatmap-block {
-          min-height: 0;
+          min-height: 104px;
+          padding: 8px 6px 10px;
         }
         .heatmap-name {
-          font-size: 10px;
+          font-size: 11px;
         }
         .heatmap-meta {
-          font-size: 8px;
-        }
-        .heatmap-pair-wrap {
-          font-size: 8px;
-        }
-        .heatmap-pair-val {
           font-size: 10px;
         }
+        .heatmap-pair-wrap {
+          font-size: 11px;
+        }
+        .heatmap-pair-val {
+          font-size: 12px;
+        }
         .heatmap-apy {
-          font-size: clamp(14px, 4vw, 18px);
+          font-size: 18px;
         }
         .category-grid {
           grid-template-columns: 1fr;
@@ -4324,6 +4327,64 @@
           if (s && !isDateLikeLabel(s)) return s;
         }
         return "—";
+      }
+
+      function prettyPlatformName(tool) {
+        var sid = String((tool && tool.strategyId) || "");
+        if (sid === "labs-looping-pt-usd3-usdt") return "Pendle loop";
+        if (sid === "labs-pt-strcx") return "PT-STRCx";
+        if (sid === "labs-pt-usd3") return "PT-USD3";
+        if (sid === "labs-pt-reusde") return "PT-reUSDe";
+        if (sid === "labs-fxb-20261231") return "FXB";
+        var raw = formatInstrumentName(tool);
+        var key = raw.toLowerCase().replace(/\s+/g, "");
+        if (key === "uniswapv3") return "Uniswap V3";
+        if (key === "uniswapv4" || key.indexOf("uniswapv4") === 0) return "Uniswap V4";
+        if (key.indexOf("pancake") === 0) return "Pancake V3";
+        if (key.indexOf("aerodrome") === 0) return "Aerodrome";
+        return raw;
+      }
+
+      function compactPairLabel(pair) {
+        return String(pair || "")
+          .replace(/\s*\/\s*/g, "/")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function formatHeatmapTitle(tool) {
+        return prettyPlatformName(tool);
+      }
+
+      function formatHeatmapPair(tool) {
+        var sid = String((tool && tool.strategyId) || "");
+        if (sid === "labs-pt-strcx") return "STRCx";
+        if (sid === "labs-pt-usd3") return "USD3";
+        if (sid === "labs-pt-reusde") return "reUSDe";
+        if (sid === "labs-fxb-20261231") return "FXB / FRAX";
+        if (sid === "labs-looping-pt-usd3-usdt") return "USD3/USDT";
+        return compactPairLabel(tool && tool.pair) || "—";
+      }
+
+      function formatHeatmapMeta(tool) {
+        var parts = [];
+        var sid = String((tool && tool.strategyId) || "");
+        if (sid === "labs-looping-pt-usd3-usdt") parts.push("7.5×");
+        var chain = formatChainLabel(tool);
+        if (chain) parts.push(chain);
+        var fee = formatFeeLabelFromTool(tool);
+        if (fee) parts.push(fee);
+        if (!parts.length && tool && tool.maturityAt) {
+          var md = formatMaturityDateLabel(tool.maturityAt);
+          if (md) parts.push(md);
+        }
+        return parts.join(" · ");
+      }
+
+      function isTopRankTool(tool) {
+        if (!tool) return false;
+        var apy = parseFloat(tool.apy);
+        return Number.isFinite(apy);
       }
 
       function gvizCellPlatformValue(cell) {
@@ -6823,7 +6884,7 @@
 
       /** Цвет плитки heatmap: квантили по всем видимым инструментам (min–max APY), не фиксированные пороги */
       function heatmapApyColorClass(apy) {
-        var pool = getVisibleTools().filter(isSevenDayMeasuredTool);
+        var pool = getDashboardDisplayTools().filter(isTopRankTool);
         var vals = pool
           .map(function (x) {
             return parseFloat(x.apy);
@@ -7566,7 +7627,7 @@
 
       function renderHeatmap(query) {
         const container = document.getElementById("heatmapContainer");
-        var visible = getDashboardDisplayTools().filter(isSevenDayMeasuredTool);
+        var visible = getDashboardDisplayTools().filter(isTopRankTool);
         if (query) {
           visible = visible.filter(function (tool) {
             return toolMatchesQuery(tool, query);
@@ -7585,35 +7646,20 @@
           .map((tool) => {
             const apy = parseFloat(tool.apy);
             var sizeClass = heatmapApyColorClass(apy);
-
-            var pairTrim =
-              tool.pair != null && String(tool.pair).trim() !== "" ? String(tool.pair).trim() : "";
             var pairHtml =
               '<div class="heatmap-pair-wrap">' +
               '<span class="heatmap-pair-val">' +
-              escapeHtml(pairTrim || "—") +
+              escapeHtml(formatHeatmapPair(tool)) +
               "</span>" +
               "</div>";
-            var metaParts = [];
-            if ((tool.platform || "").trim()) metaParts.push((tool.platform || "").trim());
-            if ((tool.fee || "").trim()) metaParts.push((tool.fee || "").trim());
-            if ((tool.chain || "").trim()) metaParts.push((tool.chain || "").trim());
-            var rangeLabel = formatPriceRangeLabel(tool);
-            if (rangeLabel) metaParts.push(rangeLabel);
-            var metaHtml = metaParts.length
-              ? '<div class="heatmap-meta">' + escapeHtml(metaParts.join(" · ")) + "</div>"
+            var meta = formatHeatmapMeta(tool);
+            var metaHtml = meta
+              ? '<div class="heatmap-meta">' + escapeHtml(meta) + "</div>"
               : "";
-            var periodHtml =
-              '<div class="heatmap-period">' +
-              '<span class="heatmap-period-chip">' +
-              escapeHtml(formatPeriodDisplay(tool)) +
-              "</span>" +
-              "</div>";
             return `
                     <a href="#" class="heatmap-block ${sizeClass}" onclick="showCategory('${tool.categoryId}'); return false;">
-                        <div class="heatmap-name">${escapeHtml(formatInstrumentName(tool))}</div>
+                        <div class="heatmap-name">${escapeHtml(formatHeatmapTitle(tool))}</div>
                         ${pairHtml}
-                        ${periodHtml}
                         ${metaHtml}
                         <div class="heatmap-apy">${formatOneDecimal(tool.apy)}%</div>
                     </a>
